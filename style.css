@@ -1,0 +1,24 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #f8c8dc, #f5e6da, #ffffff);
+    color: #333;
+}
+
+#quote {
+    font-size: 2.5rem;
+    max-width: 800px;
+    padding: 20px;
+    line-height: 1.4;
+}
+
+#author {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    opacity: 0.7;
+}
