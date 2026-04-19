@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>New Horizon</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: 'Georgia', serif;
+        background: linear-gradient(135deg, #f8c8dc, #f5e6da, #ffffff);
+        color: #333;
+    }
+
+    #quote {
+        font-size: 2.5rem;
+        max-width: 800px;
+        padding: 20px;
+        line-height: 1.4;
+    }
+
+    #author {
+        margin-top: 20px;
+        font-size: 1.2rem;
+        opacity: 0.7;
+    }
+</style>
+</head>
+<body>
+
+<div>
+    <div id="quote"></div>
+    <div id="author"></div>
+</div>
+
+<script>
+const quotes = [
+    {text: "Deviens ce que tu es.", author: "Nietzsche"},
+    {text: "Connais-toi toi-même.", author: "Socrate"},
+    {text: "Le bonheur dépend de nous.", author: "Aristote"},
+    {text: "Ce qui ne me tue pas me rend plus fort.", author: "Nietzsche"},
+    {text: "Rien n’est permanent sauf le changement.", author: "Héraclite"},
+    {text: "Le doute est le commencement de la sagesse.", author: "Descartes"},
+    {text: "La simplicité est la sophistication suprême.", author: "Léonard de Vinci"},
+    {text: "Le plus grand obstacle à la vie est l’attente, qui espère demain et néglige aujourd’hui.", author: "Sénèque"},
+    {text: "La vie sans musique est tout simplement une erreur, une fatigue, un exil.", author: "Friedrich Nietzsche"},
+    {text: "Fais de ta vie un rêve et d'un rêve une réalité", author: "Antoine de Saint-Exupéry"},
+    {text: "L'essentiel est invisible pour les yeux.", author: "Le Petit Prince"},
+    {text: "Le succès est la somme de petits efforts, répétés jours après jour.", author: "Robert Collier"}
+];
+
+// 🔥 Fonction pour obtenir la date en Italie
+function getItalyDate() {
+    const now = new Date();
+
+    const formatter = new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Rome',
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric'
+    });
+
+    const parts = formatter.formatToParts(now);
+
+    let day, month, year;
+    parts.forEach(p => {
+        if (p.type === 'day') day = parseInt(p.value);
+        if (p.type === 'month') month = parseInt(p.value);
+        if (p.type === 'year') year = parseInt(p.value);
+    });
+
+    return { day, month, year };
+}
+
+// 🎯 Générer un index stable basé sur la date italienne
+function getQuoteIndex() {
+    const { day, month, year } = getItalyDate();
+
+    // formule simple mais stable
+    const seed = year * 10000 + month * 100 + day;
+
+    return seed % quotes.length;
+}
+
+// 📢 Affichage
+function displayQuote() {
+    const index = getQuoteIndex();
+    document.getElementById("quote").textContent = quotes[index].text;
+    document.getElementById("author").textContent = quotes[index].author;
+}
+
+// 🔄 Mise à jour automatique à minuit Italie
+function scheduleNextUpdate() {
+    const now = new Date();
+
+    const italyNow = new Date(
+        now.toLocaleString("en-US", { timeZone: "Europe/Rome" })
+    );
+
+    const nextMidnight = new Date(italyNow);
+    nextMidnight.setHours(24, 0, 0, 0);
+
+    const diff = nextMidnight - italyNow;
+
+    setTimeout(() => {
+        displayQuote();
+        scheduleNextUpdate();
+    }, diff);
+}
+
+// 🚀 Lancement
+displayQuote();
+scheduleNextUpdate();
+</script>
+
+</body>
+</html>
